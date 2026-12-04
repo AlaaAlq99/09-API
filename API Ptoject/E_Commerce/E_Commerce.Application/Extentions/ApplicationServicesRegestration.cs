@@ -12,6 +12,9 @@ namespace E_Commerce.Application.Extentions
             //كده هيدور علي اي بروفايل عندك
             services.AddAutoMapper(c => { }, typeof(ApplicationServicesRegestration).Assembly);
             services.AddScoped<IProductServices, ProductServices>();
+            services.AddScoped<IBasketServices, BasketServices>();
+            services.AddSingleton<ICasheService, CasheServices>();
+            services.AddScoped<IAuthanticationService, AuthanticationService>();
             return services;
         }
     }

@@ -8,7 +8,7 @@ namespace E_Commerce.Infrastructure.Data.Contexts
 {
     public class ECommerceDbContext: DbContext
     {
-        public ECommerceDbContext(DbContextOptions options) : base(options)
+        public ECommerceDbContext(DbContextOptions<ECommerceDbContext> options) : base(options)
         {
 
         }

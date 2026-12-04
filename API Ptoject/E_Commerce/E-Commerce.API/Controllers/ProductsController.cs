@@ -4,6 +4,7 @@ using E_Commerce.Application.Common;
 using E_Commerce.Application.DTOs.Products;
 using E_Commerce.Application.Services;
 using E_Commerce.Application.Contracts;
+using E_Commerce.API.Attriputes;
 namespace E_Commerce.API.Controllers
 {
 
@@ -19,6 +20,7 @@ namespace E_Commerce.API.Controllers
         [HttpGet]
         [ProducesResponseType(typeof(ProductDto), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        [RedisCacheAttripute(50)]
         public async Task<ActionResult<PaginatedResult<ProductDto>>> GetAllProducts([FromQuery]ProductQeuryParams productQeury )
         {
             //baseUrl/api/Products?BrandId=1&typeId=2   from qeury optional
