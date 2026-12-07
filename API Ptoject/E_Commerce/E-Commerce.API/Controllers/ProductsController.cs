@@ -5,6 +5,7 @@ using E_Commerce.Application.DTOs.Products;
 using E_Commerce.Application.Services;
 using E_Commerce.Application.Contracts;
 using E_Commerce.API.Attriputes;
+using Microsoft.AspNetCore.Authorization;
 namespace E_Commerce.API.Controllers
 {
 
@@ -16,7 +17,7 @@ namespace E_Commerce.API.Controllers
         {
             _productServices = productServices;
         }
-
+        [Authorize]
         [HttpGet]
         [ProducesResponseType(typeof(ProductDto), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]

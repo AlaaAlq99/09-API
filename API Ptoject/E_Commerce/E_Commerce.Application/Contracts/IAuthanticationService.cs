@@ -8,5 +8,12 @@ namespace E_Commerce.Application.Contracts
     {
         Task<Result<UserDto>> LoginAsync(LoginDto loginDto);
         Task<Result<UserDto>> RegisterAsync(RegisterDto registerDto);
+
+        Task<Result<bool>> CheckEmailExistAsync(string email); 
+        
+        Task<Result<UserDto>> GetCurrentUserAsync(string email);
+
+        Task<Result<AddressDTO>> GetUserAddressByEmailAsync(string email);
+        Task<Result<AddressDTO>> UpdateUserAddressAsync(string email, AddressDTO addressDTO);
     }
 }

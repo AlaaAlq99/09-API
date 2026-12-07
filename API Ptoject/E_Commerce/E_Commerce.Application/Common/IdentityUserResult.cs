@@ -3,7 +3,7 @@ namespace E_Commerce.Application.Common
 {
     public class IdentityUserResult
     {
-        public IdentityUserResult(string id, string displayName, string email, string userName)
+        public IdentityUserResult(string id, string email, string userName, string displayName)
         {
             Id = id;
             DisplayName = displayName;

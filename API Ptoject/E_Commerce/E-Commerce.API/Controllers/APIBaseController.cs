@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using E_Commerce.Application.Common;
 using System.Collections;
+using System.Security.Claims;
 namespace E_Commerce.API.Controllers
 {
     [Route("api/[controller]")]
@@ -47,6 +48,12 @@ namespace E_Commerce.API.Controllers
             };
 
             return new ObjectResult(problem) { StatusCode= statuesCode};
+        }
+
+
+        protected string GetEmailFromClaimsPrinciple()
+        {
+            return User.FindFirstValue(ClaimTypes.Email);
         }
     }
 }

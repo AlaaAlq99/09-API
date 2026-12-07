@@ -7,12 +7,16 @@ using E_Commerce.Infrastructure.Identity.Data;
 using E_Commerce.Infrastructure.Identity.Entity;
 using E_Commerce.Infrastructure.Identity.Services;
 using E_Commerce.Infrastructure.Repositries;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Protocols.Configuration;
+using Microsoft.IdentityModel.Tokens;
 using StackExchange.Redis;
 using System.Runtime.CompilerServices;
+using System.Text;
 
 namespace E_Commerce.Infrastructure.Extentions
 {
@@ -35,15 +39,46 @@ namespace E_Commerce.Infrastructure.Extentions
             services.AddScoped<IBasketRepository, BasketRepository>();
             services.AddScoped<IProductServices, ProductServices>();
             services.AddScoped<IIdentityService, IdentityServies>();
+            services.AddScoped<ITokenService, TokenService>();
+
             services.AddSingleton<ICacheRepository, CasheRepository>();
             services.AddSingleton<IConnectionMultiplexer>(provider =>
             {
                 return ConnectionMultiplexer.Connect(configuration.GetConnectionString("RedisConnection")!);
             });
 
+
+
             services.AddIdentityCore<ApplicationUser>()
                 .AddRoles<IdentityRole>()
                 .AddEntityFrameworkStores<StoreIdentityDbContext>();
+
+            var jwtSettings = configuration.GetSection("Jwt").Get<JwtSettings>() ?? throw new InvalidConfigurationException("Jwt settings are not configured properly.");
+            services.AddAuthentication(opt =>
+            {
+                opt.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                opt.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+
+            }).AddJwtBearer(opt =>
+            {
+                opt.SaveToken = true;
+                opt.TokenValidationParameters = new TokenValidationParameters()
+                {
+                    ValidateIssuer = true,
+                    ValidIssuer = jwtSettings.Issuer,
+                    ValidateAudience = true,
+                    ValidAudience = jwtSettings.Audience,
+                    ValidateLifetime = true,
+                    RequireExpirationTime = true,
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.SecretKey)),
+                    ClockSkew = TimeSpan.Zero
+                };
+            });
+
+
+
+
             return services;
         }
     }

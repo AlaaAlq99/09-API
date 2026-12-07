@@ -10,5 +10,12 @@ namespace E_Commerce.Application.Contracts
         Task<Result<bool>> checkPasswordAsync (string email, string password);
 
         Task<Result<IdentityUserResult>> createUserAsync(RegisterDto registerDto);
+
+        Task<Result<IReadOnlyList<string>>> GetUserRolesAsync(string userEmail);
+
+        Task<Result<bool>> CheckEmailExistAsync(string email);
+        Task<Result<AddressDTO>> GetUserAddressByEmailAsync(string email);
+
+        Task<Result<AddressDTO>> UpdateOrInsertUserAddressAsync(string email, AddressDTO addressDTO);
     }
 }
