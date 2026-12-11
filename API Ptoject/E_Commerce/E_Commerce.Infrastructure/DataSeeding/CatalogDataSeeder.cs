@@ -3,6 +3,7 @@
 using E_Commerce.Domain.Contracts;
 using E_Commerce.Domain.Entities;
 using E_Commerce.Domain.Entities.Common;
+using E_Commerce.Domain.Entities.Orders;
 using E_Commerce.Infrastructure.Data.Contexts;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
@@ -28,6 +29,7 @@ namespace E_Commerce.Infrastructure.DataSeeding
                 await seedIfEmpty<ProductBrand, int>(seed, "brands.json");
                 await seedIfEmpty<ProductType, int>(seed, "types.json");
                 await seedIfEmpty<Product, int>(seed, "products.json");
+                await seedIfEmpty<DeliveryMethod, int>(seed, "DeliveryMethods.json");
                 
                 await dbContext.SaveChangesAsync();
 

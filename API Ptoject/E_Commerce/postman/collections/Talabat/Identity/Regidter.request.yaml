@@ -1,4 +1,19 @@
 $kind: http-request
-url: ""
-method: GET
+url: https://localhost:7298/api/Authantication/Register
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"Email\": \"ashraf@gmail.com\",\r
+
+    \    \"Password\":\"AlaaAshraf@1\",\r
+
+    \    \"DisplayName\":\"Ashraf\",\r
+
+    \    \"UserName\":\"Ashraf\",\r
+
+    \    \"PhoneNumber\":\"01235678947\"\r
+
+    }"
 order: 2000

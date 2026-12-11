@@ -1,4 +1,31 @@
 $kind: http-request
-url: ""
+url: https://localhost:7298/api/Basket/Basket01
 method: GET
+body:
+  type: json
+  content: "{\r
+
+    \    \"Id\":\"Basket01\",\r
+
+    \    \"Items\":[\r
+
+    \        {\r
+
+    \            \"Id\":1,\r
+
+    \            \"ProductName\":\"Denim Jacket\",\r
+
+    \            \"PictureUrl\":\"http://localhost:5148/Files/images/products/DenimJacket.jpg\",\r
+
+    \            \"Price\":500,\r
+
+    \            \"Quntity\":3\r
+
+    \r
+
+    \        }\r
+
+    \    ]\r
+
+    }"
 order: 1000

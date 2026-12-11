@@ -1,0 +1,30 @@
+[
+  {
+    "Id": 1,
+    "ShortName": "UPS1",
+    "Description": "Fastest delivery option",
+    "DeliveryTime": "1-2 Days",
+    "Cost": 0.00
+  },
+  {
+    "Id": 2,
+    "ShortName": "UPS2",
+    "Description": "Get it within 5 days",
+    "DeliveryTime": "2-5 Days",
+    "Cost": 0.00
+  },
+  {
+    "Id": 3,
+    "ShortName": "UPS3",
+    "Description": "Slower but cheaper",
+    "DeliveryTime": "5-10 Days",
+    "Cost": 0.00
+  },
+  {
+    "Id": 4,
+    "ShortName": "FREE",
+    "Description": "Get what you pay for",
+    "DeliveryTime": "1-2 Weeks",
+    "Cost": 0.00
+  }
+]

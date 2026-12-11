@@ -1,4 +1,16 @@
 $kind: http-request
-url: ""
+url: https://localhost:7298/api/Authantication/emailexist?Email=alaaa@example.com
 method: GET
+queryParams:
+  - key: Email
+    value: alaaa@example.com
+    disabled: false
+    description: ""
+body:
+  type: json
+  content: "{\r
+
+    \    \"Email\":\"alaaa@example.com\"\r
+
+    }"
 order: 3000

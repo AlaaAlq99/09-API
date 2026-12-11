@@ -1,4 +1,23 @@
 $kind: http-request
-url: ""
-method: GET
+url: https://localhost:7298/api/Authantication/Address
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"City\":\"Alex\",\r
+
+    \    \"Street\":\"Abu Quer\",\r
+
+    \    \"Country\":\"Egypt\",\r
+
+    \    \"FirstName\":\"alaa\",\r
+
+    \    \"LastName\":\"ashraf\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6ImMzZjM4OTI2LTJhNTQtNGUwNi1hNjliLWM3YWFlNjNmMWNjMSIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6ImFsYWFhQGV4YW1wbGUuY29tIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvbmFtZSI6ImFsYWFhIGFzaHJhZiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlN1cGVyQWRtaW4iLCJleHAiOjE3OTY2NjczMzcsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6NzI5OCIsImF1ZCI6Imh0dHA6Ly9sb2NhbGhvc3Q6NzI5OC9hcGkifQ.xeSo5vRyR2lIaUueMPCJG6r5OXTGtpG88qVGQ9veBIs
 order: 5749

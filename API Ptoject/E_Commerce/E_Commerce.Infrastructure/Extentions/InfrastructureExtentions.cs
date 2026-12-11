@@ -40,7 +40,7 @@ namespace E_Commerce.Infrastructure.Extentions
             services.AddScoped<IProductServices, ProductServices>();
             services.AddScoped<IIdentityService, IdentityServies>();
             services.AddScoped<ITokenService, TokenService>();
-
+            services.AddScoped<IOrderServices, OrderService>();
             services.AddSingleton<ICacheRepository, CasheRepository>();
             services.AddSingleton<IConnectionMultiplexer>(provider =>
             {
